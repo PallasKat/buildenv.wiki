@@ -1,9 +1,9 @@
 # COSMO compilation and installation
 
-The process has been simplified through the usage of only one script. The script is available in the `buildenv` repository at the `C2SM-RCM` organization. Hence the project can  be cloned like:
+The process has been simplified through the usage of only one script. The script is available in the `buildenv` repository at the `PallasKat` organization. Hence the project can  be cloned like:
 
 ```
-git clone git@github.com:C2SM-RCM/buildenv.git
+git clone git@github.com:PallasKat/buildenv.git
 ```
 
 and the script is located in:
