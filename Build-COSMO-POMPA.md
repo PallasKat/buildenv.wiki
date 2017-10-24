@@ -125,6 +125,19 @@ KFlat:                        11
 Bit-reproducible:             OFF
 ```
 
+and with the Dycore:
+
+```
+=============================================================================
+build dycore
+=============================================================================
+date              :  Tue Oct 24 19:21:15 CEST 2017
+...
+local mode        :  OFF
+Install prefix    :  /users/chopin/install/dycore/cpu/gnu
+STELLA directory  :  /users/chopin/install/stella/gnu
+```
+
 ## Help!
 
 The script's help option (`-h`) provides all the details needed to configure the build:
