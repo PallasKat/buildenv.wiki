@@ -78,31 +78,31 @@ Once you execute the script, please ensure that the configuration is correct by 
 ===============================================================
 BUILD CONFIGURATION
 ===============================================================
-DO STELLA COMPILATION:    ON
-DO DYCORE COMPILATION:    ON
-DO POMPA COMPILATION:     ON
-
-COMPILER:                 cray
-TARGET:                   cpu
-SINGLE PRECISION:         OFF
-BIT-REPRO:                ON
-VERBOSE:                  OFF
-CLEAN:                    OFF
-
-STELLA ORGANIZATION:      MeteoSwiss-APN
-STELLA BRANCH:            crclim
-K-FLAT:                   DEFAULT
-K-LEVEL:                  DEFAULT
-
-COSMO ORGANIZATION:       C2SM-RCM
-COSMO BRANCH:             crclim
-
-SLAVE:                    
-PROJECT NAME:             
-INSTALL PREFIX:           /users/chopin/install
-STELLA INSTALL:           /users/chopin/install///stella/cpu/gnu
-DYCORE INSTALL:           /users/chopin/install///dycore/cpu/gnu
-COSMO INSTALL:            /users/chopin/install///cosmo/cpu/cray
+TASKS
+  DO STELLA COMPILATION:    ON
+  DO DYCORE COMPILATION:    ON
+  DO POMPA COMPILATION:     OFF
+COMPILATION
+  COMPILER:                 gnu
+  TARGET:                   cpu
+  SINGLE PRECISION:         OFF
+  BIT-REPRODUCIBLE:         OFF
+  VERBOSE:                  OFF
+  CLEAN:                    ON
+REPOSITORIES
+  STELLA ORGANIZATION:      MeteoSwiss-APN
+  STELLA BRANCH:            crclim
+  K-FLAT:                   DEFAULT
+  K-LEVEL:                  DEFAULT
+  COSMO ORGANIZATION:       C2SM-RCM
+  COSMO BRANCH:             crclim
+INSTALL PATHS
+  SLAVE:                    N/A
+  PROJECT NAME:             N/A
+  INSTALL PREFIX:           /users/chopin/install
+  STELLA INSTALL:           /users/chopin/install///stella/cpu/gnu
+  DYCORE INSTALL:           /users/chopin/install///dycore/cpu/gnu
+  COSMO INSTALL:            /users/chopin/install///cosmo/cpu/cray
 ===============================================================
 ```
 
