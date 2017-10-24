@@ -110,6 +110,21 @@ Don't mind `SLAVE` and `PROJECT NAME` options as those are dedicated to build mo
 
 This is a limitation: for now it **can't** use different install prefixes for the different installed COSMO-POMPA's parts. 
 
+Alors for each part double check to correct propagation of your options. With STELLA:
+
+```
+--------------------------------------------------
+STELLA Configuration
+--------------------------------------------------
+
+Version:                      crclim
+Single Precision:             OFF
+KSize:                        60
+KFlat:                        11
+...
+Bit-reproducible:             OFF
+```
+
 ## Help!
 
 The script's help option (`-h`) provides all the details needed to configure the build:
