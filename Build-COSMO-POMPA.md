@@ -4,6 +4,8 @@ The process has been simplified through the usage of only one script. The script
 
 ```
 git clone git@github.com:PallasKat/buildenv.git
+git fetch
+git checkout crclim
 ```
 
 and the script is located in:
