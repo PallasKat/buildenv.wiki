@@ -17,7 +17,7 @@ package_builder/build_cosmo.sh
 
 ## Building COSMO-POMPA
 
-First we show how to compile the whole chain: STELLA, then the CPP Dycore (part of COSMO-POMPA) and finally COSMO. This is done in a pretty straightforward manner from every location like:
+First we show how to compile the whole chain: STELLA, then the CPP Dycore (part of COSMO-POMPA) and finally COSMO. Once the `buildenv` is cloned (see previous section), change to your current working directory. Then the compilation is done in a pretty straightforward manner from your current working directory like:
 
 ```
 /full/path/to/buildenv/package_builder/build_cosmo.sh -c cray -t cpu -o MeteoSwiss-APN -q C2SM-RCM -g -d -p
