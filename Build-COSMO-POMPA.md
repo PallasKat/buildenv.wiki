@@ -65,7 +65,7 @@ In other words the compiler choice only applies for COSMO, and the compile targe
 
 These actions are triggered only when building one of the three components (i.e. STELLA, the Dycore and COSMO).
 
-## Configuring the builds
+## Configuring the build
 
 It's possible to build only a part of the chain, using a more specific STELLA configuration or other branches. To do so, one can use the following options:
 
