@@ -23,7 +23,7 @@ cd $WORK_DIR
 and the script `build_cosmo.sh` is available. 
 
 You can use the script to build the **crclim** whole chain. Before running the script, please note that:
-- :warning:  the script **deletes** the `stella` and `cosmo-pompa` directories in the current working directory before doing any clone operation
+- :warning:  the script **deletes** the `stella` and `cosmo-pompa` directories in the current working directory (i.e. `$WORK_DIR`) before doing any clone operation
 - :warning:  the script **deletes** the install directories to ensure a clean installation.
 
 ```
