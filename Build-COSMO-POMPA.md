@@ -4,6 +4,7 @@ The process has been simplified through the usage of only one script. The script
 
 ```
 git clone git@github.com:PallasKat/buildenv.git
+cd buildenv
 git fetch
 git checkout crclim
 ```
@@ -19,12 +20,12 @@ buildenv/package_builder/build_cosmo.sh
 First we show how to compile the whole chain: STELLA, then the CPP Dycore (part of COSMO-POMPA) and finally COSMO. This is done in a pretty straightforward manner like:
 
 ```
-path/to/buildenv/package_builder/build_cosmo.sh -c cray -t cpu -o MeteoSwiss-APN -q C2SM-RCM -g -d -p
+./package_builder/build_cosmo.sh -c cray -t cpu -o MeteoSwiss-APN -q C2SM-RCM -g -d -p
 ```
 
-and is the simplest way to build the whole model. This instruct the script to:
+and is the simplest way to build the whole model. This instructs the script to:
 
-1. clone STELLA `master` branch from the `MeteoSwiss-APN` organization and then COSMO-POMPA `master` from the `C2SM-RCM`
+1. clone STELLA `master` branch from the `MeteoSwiss-APN` organization and then COSMO-POMPA `master` from `C2SM-RCM`
 
 2. compile unsing the `cray` compiler (`-c`, for compiler) and to target the `CPU` architecture (`-t` for target). Then it should compile STELLA (`-g`, for GNU STELLA), the CPP Dycore (`-d`, for Dycore) and finally COSMO (`-p`, for POMPA)
 
@@ -33,31 +34,33 @@ and is the simplest way to build the whole model. This instruct the script to:
     - `dycore/{target}/gnu` for the Dycore install directory,
     - `cosmo/{target}/{compiler}` for the COSMO install directory
 
-The user should note that: 
-- when compiling STELLA the CPU and GPU version of the library is compiled (the target is ignored) 
-- with STELLA and the CPP Dycore the compiler is ignored as only the GNU compiler (for CPU) or the NVCC compiler (for GPU) is used to compile them. 
+Please note that: 
+- when compiling STELLA, the CPU and GPU version of the library is compiled (the target is ignored) 
+- the compiler is ignored when compiling STELLA and the CPP Dycore, as only the GNU compiler (for CPU) or the NVCC compiler (for GPU) can be used. 
 
-In other words the compiler only applies for COSMO and the target only applies for the CPP Dycore and COSMO and the COSMO.
+In other words the compiler choice only applies for COSMO, and the compile target (CPU or GPU) only applies for the CPP Dycore and COSMO.
 
 The user should also note that: 
 - the script **deletes** the `stella` and `cosmo-pompa` directories in the current working directory before doing any clone operation,
 - the script **deletes** the install directories to ensure a clean installation.
 
-These actions are triggered only if the build one of the three components (i.e. STELLA, the Dycore and COSMO) is requested.
+These actions are triggered only when building one of the three components (i.e. STELLA, the Dycore and COSMO).
 
 ## Configuring the builds
 
-It's possible to build only a part of the whole chain, using a more specific STELLA configuration or other branches. To do so one can use the following options:
+It's possible to build only a part of the chain, using a more specific STELLA configuration or other branches. To do so, one can use the following options:
 
-- set the STELLA branch, e.g. `-b crclim`
-- set the STELLA levels: e.g. k-flat `-f 8` and k-levels `-k 40` where non default values change the STELLA install path to:
+- change the STELLA branch from the default `-b crclim`
+- change the STELLA levels from the default k-flat `-f 8` and k-levels `-k 40`. When doins so, remember to change the STELLA install path to the following:
 
 ```
 install/prefix/stella_kflat8_klevels40/gnu/
 ```
 
-- set the Dycore and COSMO-POMPA branch, e.g. `-a crclim`
-- set the install prefix, e.g. `-i crclim/install`. Considering the previous examples the installation paths will be:
+- change the Dycore and COSMO-POMPA branch, from the default `-a crclim`
+- set an alternative install prefix, e.g. `-i crclim/install` for cosmo.
+
+By default the installation paths are:
 
 ```
 crclim/install/stella_kflat8_klevels40/gnu/
@@ -68,7 +71,7 @@ crclim/install/cosmo/cpu/cray/
 - request single precision with `-4`
 - request a bit-reproducible build with `-x`
 
-All this together generates the following command:
+Example:
 
 ```
 path/to/buildenv/package_builder/build_cosmo.sh -c cray -t cpu -o MeteoSwiss-APN -q C2SM-RCM -g -d -p -f 8 -k 40 -b crclim -a crclim -i crclim/install -4 -x
@@ -108,7 +111,7 @@ INSTALL PATHS
 ===============================================================
 ```
 
-Don't mind `SLAVE` and `PROJECT NAME` options as those are dedicated to build more specific install path for Jenkins plans (those generate the `///` instead of one `/`).
+Don't mind the `SLAVE` and `PROJECT NAME` options. They are needed for Continuous Integration (Jenkins).
 
 This is a limitation: for now it **can't** use different install prefixes for the different installed COSMO-POMPA's parts. 
 
