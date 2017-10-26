@@ -20,7 +20,7 @@ package_builder/build_cosmo.sh
 First we show how to compile the whole chain: STELLA, then the CPP Dycore (part of COSMO-POMPA) and finally COSMO. This is done in a pretty straightforward manner from every location like:
 
 ```
-/full/path/to/package_builder/build_cosmo.sh -c cray -t cpu -o MeteoSwiss-APN -q C2SM-RCM -g -d -p
+/full/path/to/buildenv/package_builder/build_cosmo.sh -c cray -t cpu -o MeteoSwiss-APN -q C2SM-RCM -g -d -p
 ```
 where `/full/path/to/` represent the path where `buildenv` has been cloned. This is the simplest way to build the whole model. This instructs the script to:
 
