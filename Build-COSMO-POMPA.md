@@ -17,13 +17,12 @@ package_builder/build_cosmo.sh
 
 ## Building COSMO-POMPA
 
-First we show how to compile the whole chain: STELLA, then the CPP Dycore (part of COSMO-POMPA) and finally COSMO. This is done in a pretty straightforward manner like:
+First we show how to compile the whole chain: STELLA, then the CPP Dycore (part of COSMO-POMPA) and finally COSMO. This is done in a pretty straightforward manner from every location like:
 
 ```
-./package_builder/build_cosmo.sh -c cray -t cpu -o MeteoSwiss-APN -q C2SM-RCM -g -d -p
+/full/path/to/package_builder/build_cosmo.sh -c cray -t cpu -o MeteoSwiss-APN -q C2SM-RCM -g -d -p
 ```
-
-and is the simplest way to build the whole model. This instructs the script to:
+where `/full/path/to/` represent the path where `buildenv` has been cloned. This is the simplest way to build the whole model. This instructs the script to:
 
 1. clone STELLA `master` branch from the `MeteoSwiss-APN` organization and then COSMO-POMPA `master` from `C2SM-RCM`
 
@@ -51,7 +50,7 @@ These actions are triggered only when building one of the three components (i.e.
 It's possible to build only a part of the chain, using a more specific STELLA configuration or other branches. To do so, one can use the following options:
 
 - change the STELLA branch from the default `-b crclim`
-- change the STELLA levels from the default k-flat `-f 8` and k-levels `-k 40`. When doins so, remember to change the STELLA install path to the following:
+- change the STELLA levels from the default k-flat `-f 8` and k-levels `-k 40`. When doing so, remember that this change the STELLA install path to the following (instead of only `stella`):
 
 ```
 install/prefix/stella_kflat8_klevels40/gnu/
