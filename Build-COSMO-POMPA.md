@@ -1,28 +1,48 @@
 # COSMO compilation and installation
 
-The process has been simplified through the usage of only one script. The script is available in the `buildenv` repository at the `PallasKat` organization. Hence the project can  be cloned like:
+The process has been simplified through the usage of only one script. The script is available in the `buildenv` repository at the `PallasKat` organization. 
+
+## Quick start
+
+This guide lists the commands to build COSMO-POMPA in the most straightforward manner. First change to your desired working directory and export its location:
+
+```
+export WORK_DIR=$(pwd)
+```
+
+Then clone `buildenv` by executing the following commands:
 
 ```
 git clone git@github.com:PallasKat/buildenv.git
 cd buildenv
 git fetch
 git checkout crclim
+cd $WORK_DIR
 ```
 
-and the script is located in:
+and the script `build_cosmo.sh` is available. 
+
+You can use the script to build the **crclim** whole chain. Before running the script, please note that:
+- :warning:  the script **deletes** the `stella` and `cosmo-pompa` directories in the current working directory before doing any clone operation
+- :warning:  the script **deletes** the install directories to ensure a clean installation.
 
 ```
-package_builder/build_cosmo.sh
+$WORK_DIR/buildenv/package_builder/build_cosmo.sh -c cray -t cpu -o MeteoSwiss-APN -b crclim -q C2SM-RCM -a crclim -g -d -p
 ```
 
-## Building COSMO-POMPA
-
-First we show how to compile the whole chain: STELLA, then the CPP Dycore (part of COSMO-POMPA) and finally COSMO. Once the `buildenv` is cloned (see previous section), change to your current working directory. Then the compilation is done in a pretty straightforward manner from your current working directory like:
+and the executable and modules file are available at:
 
 ```
-/full/path/to/buildenv/package_builder/build_cosmo.sh -c cray -t cpu -o MeteoSwiss-APN -q C2SM-RCM -g -d -p
+$WORK_DIR/cosmo/cpu/cray/
+$WORK_DIR/cosmo/cpu/cray/cosmo_cpu_double
+$WORK_DIR/cosmo/cpu/cray/modules_fortran_cpu_double.env
 ```
-where `/full/path/to/` represent the path where `buildenv` has been cloned. This is the simplest way to build the whole model. This instructs the script to:
+
+as it's a double precision CPU build of COSMO.
+
+## Explanation on COSMO-POMPA build process
+
+Ths script compiles the whole chain: STELLA, then the CPP Dycore (part of COSMO-POMPA) and finally COSMO. The operations executed by the previous script invocation are:
 
 1. clone STELLA `master` branch from the `MeteoSwiss-APN` organization and then COSMO-POMPA `master` from `C2SM-RCM`
 
@@ -39,7 +59,7 @@ Please note that:
 
 In other words the compiler choice only applies for COSMO, and the compile target (CPU or GPU) only applies for the CPP Dycore and COSMO.
 
-**Warning:** the user should also note that
+**Warning:** as stated in the quick start, the user should also note that
 - :warning:  the script **deletes** the `stella` and `cosmo-pompa` directories in the current working directory before doing any clone operation,
 - :warning:  the script **deletes** the install directories to ensure a clean installation.
 
