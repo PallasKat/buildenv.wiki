@@ -39,7 +39,7 @@ Please note that:
 
 In other words the compiler choice only applies for COSMO, and the compile target (CPU or GPU) only applies for the CPP Dycore and COSMO.
 
-The user should also note that: 
+**Warning:** the user should also note that: 
 - :warning:  the script **deletes** the `stella` and `cosmo-pompa` directories in the current working directory before doing any clone operation,
 - :warning:  the script **deletes** the install directories to ensure a clean installation.
 
