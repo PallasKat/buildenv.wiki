@@ -12,7 +12,7 @@ git checkout crclim
 and the script is located in:
 
 ```
-buildenv/package_builder/build_cosmo.sh
+package_builder/build_cosmo.sh
 ```
 
 ## Building COSMO-POMPA
