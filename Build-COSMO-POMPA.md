@@ -20,7 +20,7 @@ git checkout crclim
 cd $WORK_DIR
 ```
 
-and the script `build_cosmo.sh` is available. 
+and the script `build_cosmo.sh` is available. If you get an error while cloning, please have a look at the [cloning errors section](###Cloning-errors) below.
 
 You can use the script to build the **crclim** whole chain. Before running the script, please note that:
 - :warning:  the script **deletes** the `stella` and `cosmo-pompa` directories in the current working directory (i.e. `$WORK_DIR`) before doing any clone operation
@@ -39,6 +39,25 @@ $WORK_DIR/cosmo/cpu/cray/modules_fortran_cpu_double.env
 ```
 
 as it's a double precision CPU build of COSMO.
+
+### Cloning errors
+It's possible you get the following error when cloning `buildenv`:
+```
+Cloning into 'buildenv'...
+Warning: Permanently added the RSA host key for IP address '192.xx.xxx.xxx' to the list of known hosts.
+Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+(dyn) 
+```
+which means that you don't have a configured key. There are two solutions to this problem:
+1. clone using `https` instead of `ssh`:
+```
+git clone https://github.com/PallasKat/buildenv.git
+```
+2. add your key to your github account, this can be done by first [generating a key](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/) and then by following these [instructions](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
 
 ## Explanation on COSMO-POMPA build process
 
