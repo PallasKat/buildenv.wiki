@@ -48,9 +48,7 @@ Warning: Permanently added the RSA host key for IP address '192.xx.xxx.xxx' to t
 Permission denied (publickey).
 fatal: Could not read from remote repository.
 
-Please make sure you have the correct access rights
-and the repository exists.
-(dyn) 
+Please make sure you have the correct access rights and the repository exists.
 ```
 which means that you don't have a configured key. There are two solutions to this problem:
 1. clone using `https` instead of `ssh`:
