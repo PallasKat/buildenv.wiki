@@ -110,7 +110,7 @@ crclim/install/cosmo/cpu/cray/
 Example:
 
 ```
-path/to/buildenv/package_builder/build_cosmo.sh -c cray -t cpu -o MeteoSwiss-APN -q C2SM-RCM -g -d -p -f 8 -k 40 -b crclim -a crclim -i crclim/install -4 -x
+$WORK_DIR/buildenv/package_builder/build_cosmo.sh -c cray -t cpu -o MeteoSwiss-APN -q C2SM-RCM -g -d -p -f 8 -k 40 -b crclim -a crclim -i crclim/install -4 -x
 ```
 
 Once you execute the script, please ensure that the configuration is correct by checking the script output:
