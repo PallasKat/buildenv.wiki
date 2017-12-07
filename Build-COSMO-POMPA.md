@@ -15,7 +15,6 @@ Then clone `buildenv` by executing the following commands:
 ```
 git clone git@github.com:PallasKat/buildenv.git
 cd buildenv
-git fetch
 git checkout crclim
 cd $WORK_DIR
 ```
