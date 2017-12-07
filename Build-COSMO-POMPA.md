@@ -128,6 +128,7 @@ COMPILATION
   TARGET:                   cpu
   SINGLE PRECISION:         OFF
   BIT-REPRODUCIBLE:         OFF
+  CONFIG FILE (JSON):       N/A
   VERBOSE:                  OFF
   CLEAN:                    ON
   DEBUG:                    OFF
