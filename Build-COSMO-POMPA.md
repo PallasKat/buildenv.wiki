@@ -191,8 +191,8 @@ WARNING:
 - the script clones only what is built (see -g, -d or -p)
 - the script deletes the stella and cosmo-pompa in the working directory before doing a clone (if needed)
 
-USAGE: 
-build_cosmo.sh -c compiler -t target -o stella_org -q cosmo_org [-g] [-d] [-p] [-h] [-n name] [-s slave] [-b branch] [-f flat] [-l level] [-a branch] [-4] [-v] [-z] [-i prefix] [-x]
+USAGE:
+build_cosmo.sh -c compiler -t target -o stella_org -q cosmo_org [-g] [-d] [-p] [-h] [-n name] [-s slave] [-b branch] [-f flat] [-l level] [-a branch] [-4] [-v] [-z] [-i prefix] [-x config]
 
 -h        Show help
 
@@ -216,6 +216,8 @@ Optional arguments, see default:
 -d        Do CPP Dycore GNU build, default: OFF
 -p        Do Cosmo-Pompa build, default: OFF
 -i        Install prefix, default: current working directory
--x        Do bit-reproducible build, default: OFF
+-x        Do bit-reproducible build and provide config file, default: OFF
+-j        Use the default install path instead of the constructed installation path
+-e        Debug build, default: OFF
 ```
 where you should also not mind the `-n` and `-s` options as they're related to Jenkins builds.
