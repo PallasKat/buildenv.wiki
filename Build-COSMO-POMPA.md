@@ -130,6 +130,7 @@ COMPILATION
   BIT-REPRODUCIBLE:         OFF
   VERBOSE:                  OFF
   CLEAN:                    ON
+  DEBUG:                    OFF
 REPOSITORIES
   STELLA ORGANIZATION:      MeteoSwiss-APN
   STELLA BRANCH:            crclim
